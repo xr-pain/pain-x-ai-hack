@@ -1,0 +1,1020 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<title>P4!N X HACK</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#000;
+overflow:hidden;
+}
+
+/* HOME PAGE */
+
+.page{
+width:100%;
+height:100dvh;
+display:none;
+position:relative;
+overflow:hidden;
+}
+
+.page.active{
+display:block;
+}
+
+iframe{
+width:100%;
+height:100%;
+border:none;
+background:#111;
+display:block;
+}
+
+/* FLOAT BUTTON */
+
+.float-btn{
+position:fixed;
+width:52px;
+height:52px;
+border-radius:50%;
+right:20px;
+bottom:100px;
+z-index:999999;
+box-shadow:0 0 18px #ff003c;
+touch-action:none;
+user-select:none;
+object-fit:cover;
+}
+
+/* LOGIN OVERLAY */
+
+.login-overlay{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.75);
+display:none;
+align-items:center;
+justify-content:center;
+z-index:9999999;
+}
+
+/* LOGIN BOX */
+
+.login-box{
+position:relative;
+width:190px;
+background:#0a0a0a;
+border:1px solid #ff003c;
+border-radius:16px;
+padding:15px;
+color:white;
+box-shadow:0 0 18px #ff003c;
+text-align:center;
+}
+
+.login-title{
+font-size:11px;
+color:#ff003c;
+margin-bottom:12px;
+font-weight:bold;
+}
+
+.login-input{
+width:100%;
+padding:11px;
+background:#151515;
+color:white;
+border:1px solid #444;
+border-radius:8px;
+outline:none;
+font-size:12px;
+margin:8px 0;
+}
+
+.login-input:focus{
+border-color:#ff003c;
+}
+
+.login-button{
+width:100%;
+padding:10px;
+background:#ff003c;
+color:white;
+border:none;
+border-radius:8px;
+font-weight:bold;
+font-size:12px;
+}
+
+.admin-contact{
+font-size:10px;
+color:#aaa;
+line-height:19px;
+margin-top:12px;
+}
+
+.admin-contact a{
+color:#00ff88;
+text-decoration:none;
+font-weight:bold;
+}
+
+.login-error{
+display:none;
+color:#ff003c;
+font-size:10px;
+margin-top:8px;
+}
+
+/* SIGNAL BOX */
+
+.popup{
+position:fixed;
+right:20px;
+bottom:180px;
+width:190px;
+background:#0a0a0a;
+border:1px solid #ff003c;
+border-radius:16px;
+padding:14px;
+display:none;
+z-index:999998;
+color:#fff;
+box-shadow:0 0 18px #ff003c;
+touch-action:none;
+user-select:none;
+}
+
+.close-btn{
+position:absolute;
+top:-12px;
+right:-12px;
+width:28px;
+height:28px;
+background:#ff003c;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:14px;
+font-weight:bold;
+}
+
+.popup-title{
+font-size:11px;
+color:#ff003c;
+margin-bottom:12px;
+text-align:center;
+font-weight:bold;
+}
+
+.popup-item{
+margin-bottom:12px;
+text-align:center;
+}
+
+.popup-label{
+font-size:10px;
+color:#888;
+}
+
+.popup-value{
+font-size:20px;
+font-weight:bold;
+margin-top:4px;
+word-break:break-all;
+}
+
+.big{
+color:#ff003c;
+}
+
+.small{
+color:#00ff88;
+}
+
+.wait{
+color:#fff;
+}
+
+/* BOT PAGE */
+
+#botPage{
+background:#000;
+}
+
+.bot-wrap{
+padding:15px;
+padding-bottom:80px;
+color:#fff;
+overflow:auto;
+height:100%;
+}
+
+.top-box{
+background:rgba(255,255,255,0.05);
+border:1px solid rgba(255,0,60,0.4);
+border-radius:20px;
+padding:20px;
+text-align:center;
+margin-top:15px;
+}
+
+.timer{
+font-size:55px;
+font-weight:900;
+color:#ff003c;
+margin-top:10px;
+}
+
+.predict{
+font-size:38px;
+font-weight:bold;
+margin-top:12px;
+}
+
+.action-buttons{
+display:flex;
+gap:10px;
+justify-content:center;
+margin-top:15px;
+}
+
+.action-buttons button{
+padding:10px 15px;
+border:none;
+border-radius:10px;
+font-weight:bold;
+font-size:12px;
+}
+
+.refresh-btn{
+background:#ff003c;
+color:#fff;
+}
+
+.reload-btn{
+background:#00ff88;
+color:#000;
+}
+
+.bot-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+margin-top:18px;
+}
+
+.bot-card{
+background:rgba(255,255,255,0.05);
+border-radius:15px;
+padding:15px;
+text-align:center;
+}
+
+.bot-name{
+font-size:11px;
+color:#888;
+margin-bottom:8px;
+}
+
+.bot-predict{
+font-size:24px;
+font-weight:bold;
+}
+
+.history{
+margin-top:15px;
+background:rgba(255,255,255,0.04);
+border-radius:15px;
+padding:10px;
+}
+
+.row{
+display:flex;
+justify-content:space-between;
+padding:8px 0;
+border-bottom:1px solid rgba(255,255,255,0.05);
+font-size:12px;
+}
+
+.stats{
+margin-top:15px;
+background:rgba(255,255,255,0.04);
+border-radius:15px;
+padding:12px;
+line-height:28px;
+font-size:14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HOME PAGE -->
+
+<div class="page active" id="homePage">
+
+<iframe src="https://dkwin12.com/#/register?invitationCode=418682014639"></iframe>
+
+<img
+src="dkwin44.png"
+class="float-btn"
+id="floatBtn"
+draggable="false"
+>
+
+</div>
+
+<!-- SIGNAL BOX -->
+
+<div class="popup" id="signalBox">
+
+<div class="close-btn" id="closeSignal">✕</div>
+
+<div class="popup-title">
+P4!N X LIVE SIGNAL
+</div>
+
+<div class="popup-item">
+
+<div class="popup-label">
+RUNNING PERIOD
+</div>
+
+<div class="popup-value" id="popupPeriod">
+--
+</div>
+
+</div>
+
+<div class="popup-item">
+
+<div class="popup-label">
+30 SEC TIMER
+</div>
+
+<div class="popup-value" id="popupTimer">
+30
+</div>
+
+</div>
+
+<div class="popup-item">
+
+<div class="popup-label">
+FINAL PREDICTION
+</div>
+
+<div class="popup-value wait" id="popupPrediction">
+WAIT
+</div>
+
+</div>
+
+</div>
+
+<!-- LOGIN BOX -->
+
+<div class="login-overlay" id="loginOverlay">
+
+<div class="login-box">
+
+<div class="close-btn" id="closeLogin">✕</div>
+
+<div class="login-title">
+P4!N X HACK
+</div>
+
+<input
+type="password"
+id="loginPassword"
+placeholder="Enter Password"
+class="login-input"
+autocomplete="current-password"
+>
+
+<button class="login-button" id="loginButton">
+LOGIN
+</button>
+
+<div class="login-error" id="loginError">
+WRONG PASSWORD!
+</div>
+
+<div class="admin-contact">
+
+পাসওয়ার্ড না থাকলে এডমিনের সাথে কথা বলুন
+
+<br>
+
+<a href="https://t.me/MAHIN_BHAI017" target="_blank">
+TELEGRAM @MAHIN_BHAI017
+</a>
+
+</div>
+
+</div>
+</div>
+
+<!-- BOT DATA PAGE (HIDDEN) -->
+
+<div class="page" id="botPage">
+
+<div class="bot-wrap">
+
+<div class="top-box">
+
+<div style="font-size:12px;color:#888;">
+RUNNING PERIOD
+</div>
+
+<div id="period" style="font-size:15px;margin-top:5px;">
+--
+</div>
+
+<div class="timer" id="timer">30</div>
+
+<div class="predict wait" id="finalPrediction">
+WAIT
+</div>
+
+<div class="action-buttons">
+
+<button class="refresh-btn" id="refreshBtn">
+REFRESH DATA
+</button>
+
+<button class="reload-btn" id="reloadBtn">
+RELOAD PAGE
+</button>
+
+</div>
+
+<div class="bot-grid">
+
+<div class="bot-card" style="border:1px solid rgba(255,0,60,.4);">
+<div class="bot-name">REX BOT</div>
+<div class="bot-predict big" id="rexPrediction">BIG</div>
+</div>
+
+<div class="bot-card" style="border:1px solid rgba(0,255,136,.4);">
+<div class="bot-name">XR BOT</div>
+<div class="bot-predict small" id="xrPrediction">SMALL</div>
+</div>
+
+</div>
+
+</div>
+
+<div class="stats">
+
+<div style="color:#00ff88;">
+WIN : <span id="winCount">0</span>
+</div>
+
+<div style="color:#ff003c;">
+LOSS : <span id="lossCount">0</span>
+</div>
+
+<div style="color:#fff;">
+TOTAL : <span id="totalCount">0</span>
+</div>
+
+<div style="color:#ffd700;">
+ACCURACY : <span id="accuracyCount">0%</span>
+</div>
+
+</div>
+
+<div class="history" id="historyBox"></div>
+
+</div>
+</div>
+
+<script>
+
+/* API */
+
+const API =
+"https://draw.ar-lottery01.com/WinGo/WinGo_30S/GetHistoryIssuePage.json";
+
+/* LOGIN */
+
+const ADMIN_PASSWORD = "mahin120";
+
+const floatBtn = document.getElementById("floatBtn");
+
+const loginOverlay = document.getElementById("loginOverlay");
+
+const signalBox = document.getElementById("signalBox");
+
+const loginError = document.getElementById("loginError");
+
+let isLoggedIn = false;
+
+/* OPEN LOGIN OR SIGNAL */
+
+floatBtn.addEventListener("click",()=>{
+
+if(isLoggedIn){
+
+signalBox.style.display = "block";
+
+floatBtn.style.display = "none";
+
+}else{
+
+loginOverlay.style.display = "flex";
+
+floatBtn.style.display = "none";
+
+}
+
+});
+
+/* CLOSE LOGIN */
+
+document.getElementById("closeLogin").onclick = ()=>{
+
+loginOverlay.style.display = "none";
+
+floatBtn.style.display = "block";
+
+};
+
+/* LOGIN */
+
+function login(){
+
+const password =
+document.getElementById("loginPassword").value;
+
+if(password === ADMIN_PASSWORD){
+
+isLoggedIn = true;
+
+loginError.style.display = "none";
+
+loginOverlay.style.display = "none";
+
+document.getElementById("loginPassword").value = "";
+
+signalBox.style.display = "block";
+
+updateData();
+
+}else{
+
+loginError.style.display = "block";
+
+}
+
+}
+
+document.getElementById("loginButton")
+.addEventListener("click",login);
+
+document.getElementById("loginPassword")
+.addEventListener("keydown",(e)=>{
+
+if(e.key === "Enter") login();
+
+});
+
+/* CLOSE SIGNAL */
+
+document.getElementById("closeSignal").onclick = ()=>{
+
+signalBox.style.display = "none";
+
+floatBtn.style.display = "block";
+
+};
+
+/* STORAGE */
+
+let totalWin =
+parseInt(localStorage.getItem("totalWin")) || 0;
+
+let totalLoss =
+parseInt(localStorage.getItem("totalLoss")) || 0;
+
+let totalTrade =
+parseInt(localStorage.getItem("totalTrade")) || 0;
+
+let lastPrediction =
+localStorage.getItem("lastPrediction") || null;
+
+let lastPeriod =
+localStorage.getItem("lastPeriod") || null;
+
+/* REVERSE SYSTEM */
+
+let reverseNext = false;
+let reverseMode = false;
+let basePrediction = null;
+
+let finalPrediction = "WAIT";
+
+/* PATTERN MAP */
+
+const patternMap = {
+
+"BBBBB":"BIG",
+"BBBBS":"BIG",
+"BBBSB":"BIG",
+"BBBSS":"BIG",
+"BBSBB":"BIG",
+"BBSBS":"BIG",
+"BBSSB":"BIG",
+"BBSSS":"BIG",
+"BSBBB":"SMALL",
+"BSBBS":"SMALL",
+"BSBSB":"BIG",
+"BSSBB":"SMALL",
+"BSSBS":"SMALL",
+"BSSSB":"BIG",
+"BSSSS":"BIG",
+"SBBBB":"SMALL",
+"SBBBS":"SMALL",
+"SBBSB":"SMALL",
+"SBBSS":"BIG",
+"SBSBB":"SMALL",
+"SBSBS":"SMALL",
+"SBSSB":"SMALL",
+"SSBBB":"BIG",
+"SSBBS":"BIG",
+"SSBSB":"BIG",
+"SSSBB":"SMALL",
+"SSSBS":"BIG",
+"SSSSB":"SMALL",
+"SSSSS":"SMALL"
+
+};
+
+/* GENERATE PREDICTION */
+
+function generatePrediction(history){
+
+const last5 = history
+.slice(0,5)
+.reverse()
+.map(i=>{
+
+return parseInt(i.number)>=5
+? "B"
+: "S";
+
+});
+
+const key = last5.join("");
+
+basePrediction = patternMap[key] || "WAIT";
+
+let result = basePrediction;
+
+if(reverseMode){
+
+result = basePrediction === "BIG"
+? "SMALL" : "BIG";
+
+}
+
+if(reverseNext){
+
+result = basePrediction === "BIG"
+? "SMALL" : "BIG";
+
+reverseNext = false;
+
+}
+
+/* REX BOT */
+
+const rexEl = document.getElementById("rexPrediction");
+
+rexEl.innerText = result;
+
+rexEl.className =
+"bot-predict " + (result==="BIG" ? "big" : "small");
+
+/* XR BOT */
+
+const xrEl = document.getElementById("xrPrediction");
+
+xrEl.innerText = result;
+
+xrEl.className =
+"bot-predict " + (result==="BIG" ? "big" : "small");
+
+return result;
+
+}
+
+/* UPDATE DATA */
+
+let isUpdating = false;
+
+async function updateData(){
+
+if(isUpdating) return;
+
+isUpdating = true;
+
+try{
+
+const res = await fetch(API);
+
+if(!res.ok) throw new Error("API Error");
+
+const data = await res.json();
+
+const list = data.data.list;
+
+if(!list || list.length < 5) return;
+
+const latestResult =
+parseInt(list[0].number)>=5
+? "BIG" : "SMALL";
+
+const latestPeriod = String(list[0].issueNumber);
+
+/* WIN LOSS */
+
+if(lastPrediction && lastPeriod !== latestPeriod){
+
+totalTrade++;
+
+if(lastPrediction === latestResult){
+
+totalWin++;
+
+if(reverseMode){
+reverseMode = true;
+}else{
+reverseMode = false;
+}
+
+}else{
+
+totalLoss++;
+
+if(!reverseMode){
+reverseNext = true;
+}
+
+if(reverseMode){
+reverseMode = false;
+}
+
+}
+
+}
+
+/* SAVE */
+
+lastPeriod = latestPeriod;
+
+localStorage.setItem("totalWin",totalWin);
+localStorage.setItem("totalLoss",totalLoss);
+localStorage.setItem("totalTrade",totalTrade);
+localStorage.setItem("lastPeriod",lastPeriod);
+
+/* NEXT PERIOD */
+
+const nextPeriod = String(BigInt(latestPeriod)+1n);
+
+document.getElementById("period").innerText = nextPeriod;
+
+document.getElementById("popupPeriod").innerText = nextPeriod;
+
+/* PREDICTION */
+
+finalPrediction = generatePrediction(list);
+
+const finalEl = document.getElementById("finalPrediction");
+
+finalEl.innerText = finalPrediction;
+
+finalEl.className =
+"predict " + (finalPrediction==="BIG" ? "big" : "small");
+
+/* SIGNAL BOX PREDICTION */
+
+const popupPrediction = document.getElementById("popupPrediction");
+
+popupPrediction.innerText = finalPrediction;
+
+popupPrediction.className =
+"popup-value " + (finalPrediction==="BIG" ? "big" : "small");
+
+/* SAVE LAST */
+
+lastPrediction = finalPrediction;
+
+localStorage.setItem("lastPrediction",lastPrediction);
+
+/* STATS */
+
+document.getElementById("winCount").innerText = totalWin;
+
+document.getElementById("lossCount").innerText = totalLoss;
+
+document.getElementById("totalCount").innerText = totalTrade;
+
+const accuracy = totalTrade > 0
+? ((totalWin/totalTrade)*100).toFixed(1)
+: 0;
+
+document.getElementById("accuracyCount").innerText = accuracy+"%";
+
+/* HISTORY */
+
+const box = document.getElementById("historyBox");
+
+box.innerHTML =
+'<div style="font-size:11px;color:#888;margin-bottom:10px;">LAST HISTORY</div>';
+
+list.slice(0,10).forEach(i=>{
+
+const type = parseInt(i.number)>=5 ? "BIG" : "SMALL";
+
+box.innerHTML += `
+
+<div class="row">
+<span>${i.issueNumber}</span>
+<span>${i.number}</span>
+<span style="color:${type==="BIG" ? "#ff003c" : "#00ff88"}">${type}</span>
+</div>
+
+`;
+
+});
+
+}catch(err){
+
+console.log("Update Error:",err);
+
+}finally{
+
+isUpdating = false;
+
+}
+
+}
+
+/* TIMER */
+
+let lastUpdatedPeriod = null;
+
+setInterval(()=>{
+
+const sec = 30-(new Date().getSeconds()%30);
+
+const formatted = sec<10 ? "0"+sec : sec;
+
+document.getElementById("timer").innerText = formatted;
+
+document.getElementById("popupTimer").innerText = formatted;
+
+const currentPeriod = Math.floor(Date.now()/30000);
+
+if(sec===30 && currentPeriod !== lastUpdatedPeriod){
+
+lastUpdatedPeriod = currentPeriod;
+
+setTimeout(updateData,1000);
+
+}
+
+},1000);
+
+/* FIRST LOAD */
+
+updateData();
+
+/* REFRESH BUTTON */
+
+document.getElementById("refreshBtn").onclick = ()=>{
+
+localStorage.removeItem("totalWin");
+localStorage.removeItem("totalLoss");
+localStorage.removeItem("totalTrade");
+localStorage.removeItem("lastPrediction");
+localStorage.removeItem("lastPeriod");
+
+totalWin = 0;
+totalLoss = 0;
+totalTrade = 0;
+
+reverseNext = false;
+reverseMode = false;
+
+lastPrediction = null;
+lastPeriod = null;
+
+updateData();
+
+};
+
+/* RELOAD */
+
+document.getElementById("reloadBtn").onclick = ()=>{
+
+location.reload();
+
+};
+
+/* DRAG SYSTEM */
+
+function makeDraggable(element){
+
+let dragging = false;
+let moved = false;
+
+let startX = 0;
+let startY = 0;
+
+let offsetX = 0;
+let offsetY = 0;
+
+element.addEventListener("touchstart",(e)=>{
+
+dragging = true;
+moved = false;
+
+startX = e.touches[0].clientX;
+startY = e.touches[0].clientY;
+
+offsetX = startX-element.offsetLeft;
+offsetY = startY-element.offsetTop;
+
+},{passive:true});
+
+document.addEventListener("touchmove",(e)=>{
+
+if(!dragging) return;
+
+const x = e.touches[0].clientX;
+const y = e.touches[0].clientY;
+
+if(
+Math.abs(x-startX)>5 ||
+Math.abs(y-startY)>5
+){
+
+moved = true;
+
+}
+
+if(!moved) return;
+
+element.style.left = (x-offsetX)+"px";
+element.style.top = (y-offsetY)+"px";
+
+element.style.right = "auto";
+element.style.bottom = "auto";
+
+},{passive:true});
+
+document.addEventListener("touchend",()=>{
+
+dragging = false;
+
+});
+
+element.addEventListener("click",(e)=>{
+
+if(moved){
+
+e.stopImmediatePropagation();
+
+moved = false;
+
+}
+
+},true);
+
+}
+
+makeDraggable(floatBtn);
+makeDraggable(signalBox);
+
+</script>
+
+</body>
+</html>
